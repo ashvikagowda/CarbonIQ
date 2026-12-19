@@ -7,3 +7,6 @@ datasets/raw/
 datasets/processed/
 runs/
 *.log
+
+taco_repo/
+yolo11n.pt
