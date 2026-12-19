@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarbonIQ | Carbon Footprint Optimiser</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f3;color:#1d3024;font-family:Arial,sans-serif}
+header{background:#163e2a;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:25px}
+header span{color:#c8e8ce;font-size:13px}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+.intro{margin-bottom:28px}
+.intro h2{font-size:30px;margin-bottom:8px}
+.intro p{color:#68776c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.card{background:white;padding:22px;border-radius:13px;box-shadow:0 2px 12px #183c2010}
+.stat-label{color:#718075;font-size:13px}
+.stat-value{font-size:25px;font-weight:bold;margin-top:10px;color:#206b3b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+h3{margin-top:0}
+input,select{width:100%;padding:12px;border:1px solid #d5ded5;border-radius:8px;margin:9px 0 15px;background:white}
+button{background:#237743;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+button:hover{background:#185c32}
+.result{margin-top:16px;background:#edf6ed;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.muted{color:#718075;font-size:13px}
+#preview{max-width:100%;max-height:220px;display:none;margin:10px 0;border-radius:8px}
+footer{text-align:center;padding:25px;color:#778478;font-size:12px}
+@media(max-width:700px){.grid,.stats{grid-template-columns:1fr}header{padding:18px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌱 CarbonIQ</h1>
+  <span>AI-Based Carbon Footprint Optimiser</span>
+</header>
+
+<main>
+  <section class="intro">
+    <h2>Track. Analyse. Reduce.</h2>
+    <p>AI-powered waste detection and carbon footprint estimation.</p>
+  </section>
+
+  <section class="stats">
+    <div class="card">
+      <div class="stat-label">Platform Status</div>
+      <div class="stat-value" id="status">Checking...</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">AI Waste Detection</div>
+      <div class="stat-value">YOLO11</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Carbon Engine</div>
+      <div class="stat-value">Active</div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>♻️ AI Waste Detection</h3>
+      <p class="muted">Upload a waste image for AI identification.</p>
+      <input type="file" id="image" accept="image/png,image/jpeg,image/webp">
+      <img id="preview" alt="Selected waste image">
+      <button onclick="detectWaste()">Analyse Image</button>
+      <div class="result" id="wasteResult">Your detection results will appear here.</div>
+    </div>
+
+    <div class="card">
+      <h3>🌍 Carbon Calculator</h3>
+      <p class="muted">Calculate emissions from your activity.</p>
+      <label>Activity</label>
+      <select id="activity">
+        <option value="electricity">Electricity (kWh)</option>
+        <option value="petrol_car">Petrol car (km)</option>
+        <option value="diesel_car">Diesel car (km)</option>
+        <option value="rice">Rice (kg)</option>
+        <option value="vegetables">Vegetables (kg)</option>
+        <option value="plastic">Plastic waste (kg)</option>
+        <option value="paper">Paper waste (kg)</option>
+        <option value="organic">Organic waste (kg)</option>
+      </select>
+      <label>Quantity</label>
+      <input type="number" id="quantity" min="0.01" step="any" value="100">
+      <button onclick="calculateCarbon()">Calculate Emissions</button>
+      <div class="result" id="carbonResult">Your carbon calculation will appear here.</div>
+    </div>
+  </section>
+</main>
+
+<footer>CarbonIQ · AI-Based Carbon Footprint Optimisation Platform</footer>
+
+<script>
+const imageInput = document.getElementById("image");
+
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+  const preview = document.getElementById("preview");
+  if(file){
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  }
+});
+
+async function checkStatus(){
+  try {
+    const r = await fetch("/health");
+    const data = await r.json();
+    document.getElementById("status").textContent =
+      data.status === "healthy" ? "Online" : "Unavailable";
+  } catch {
+    document.getElementById("status").textContent = "Offline";
+  }
+}
+
+async function detectWaste(){
+  const file = imageInput.files[0];
+  const output = document.getElementById("wasteResult");
+
+  if(!file){output.textContent = "Please select an image first.";return;}
+
+  output.textContent = "Analysing image...";
+  const form = new FormData();
+  form.append("file", file);
+
+  try{
+    const response = await fetch("/api/waste/detect",{
+      method:"POST",body:form
+    });
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.detail || "Detection failed");
+    output.textContent = data.detection_count
+      ? JSON.stringify(data.detections,null,2)
+      : "No waste detected. Try another image.";
+  }catch(error){output.textContent = "Error: " + error.message;}
+}
+
+async function calculateCarbon(){
+  const activity = document.getElementById("activity").value;
+  const quantity = Number(document.getElementById("quantity").value);
+  const output = document.getElementById("carbonResult");
+
+  if(!Number.isFinite(quantity) || quantity <= 0){
+    output.textContent = "Enter a quantity greater than zero.";
+    return;
+  }
+
+  output.textContent = "Calculating...";
+  try{
+    const response = await fetch("/api/carbon/calculate",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({activity,quantity})
+    });
+    const data = await response.json();
+    output.textContent = data.status === "missing_factor"
+      ? data.message
+      : JSON.stringify(data,null,2);
+  }catch(error){output.textContent = "Error: " + error.message;}
+}
+
+checkStatus();
+</script>
+</body>
+</html>

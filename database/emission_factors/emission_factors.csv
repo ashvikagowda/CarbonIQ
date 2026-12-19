@@ -1,0 +1,9 @@
+category,activity,unit,emission_factor,source,reference_year,gas_basis
+energy,electricity,kWh,0.710,CEA CO2 Baseline Database FY 2024-25,2024-25,CO2
+transport,petrol_car,km,,Pending verification,Pending verification,CO2e
+transport,diesel_car,km,,Pending verification,Pending verification,CO2e
+food,rice,kg,,Pending verification,Pending verification,CO2e
+food,vegetables,kg,,Pending verification,Pending verification,CO2e
+waste,plastic,kg,,Pending verification,Pending verification,CO2e
+waste,paper,kg,,Pending verification,Pending verification,CO2e
+waste,organic,kg,,Pending verification,Pending verification,CO2e
