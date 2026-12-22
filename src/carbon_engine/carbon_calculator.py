@@ -8,18 +8,35 @@ FACTOR_FILE = ROOT / "database/emission_factors/emission_factors.csv"
 def load_emission_factors():
     factors = {}
 
-    with open(FACTOR_FILE, newline="") as file:
-        for row in csv.DictReader(file):
-            value = row["emission_factor"].strip()
+    with open(FACTOR_FILE, newline="", encoding="utf-8-sig") as file:
+        reader = csv.DictReader(file)
 
-            if value:
-                factors[row["activity"]] = {
-                    "factor": float(value),
-                    "unit": row["unit"],
-                    "source": row["source"],
-                    "year": row["reference_year"],
-                    "gas_basis": row.get("gas_basis", "CO2e")
-                }
+        for row in reader:
+            activity = (row.get("activity") or "").strip()
+            value = (row.get("emission_factor") or "").strip()
+
+            # Ignore blank rows and accidentally repeated CSV headers
+            if activity.lower() == "activity":
+                continue
+
+            if not activity or not value:
+                continue
+
+            try:
+                factor = float(value)
+            except ValueError:
+                raise ValueError(
+                    f"Invalid emission factor for {activity}: {value!r}. "
+                    f"Check CSV line {reader.line_num}."
+                )
+
+            factors[activity] = {
+                "factor": factor,
+                "unit": row["unit"].strip(),
+                "source": row["source"].strip(),
+                "year": row["reference_year"].strip(),
+                "gas_basis": (row.get("gas_basis") or "CO2e").strip()
+            }
 
     return factors
 
@@ -30,7 +47,9 @@ def calculate_emissions(activity, quantity):
     if activity not in factors:
         return {
             "status": "missing_factor",
-            "message": f"No verified emission factor available for {activity}."
+            "message": (
+                f"No verified emission factor available for {activity}."
+            )
         }
 
     data = factors[activity]
