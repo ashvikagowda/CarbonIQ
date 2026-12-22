@@ -1,95 +1,102 @@
 import csv
 from pathlib import Path
 
-# Resolve the project root from this file's location:
-# <project>/src/carbon_engine/carbon_calculator.py
 ROOT = Path(__file__).resolve().parents[2]
 FACTOR_FILE = ROOT / "database" / "emission_factors" / "emission_factors.csv"
 
 
 def load_emission_factors():
-    """Load factors while tolerating legacy CSV schemas and duplicate headers."""
     if not FACTOR_FILE.exists():
-        raise FileNotFoundError(f"Emission factor CSV not found: {FACTOR_FILE}")
+        raise FileNotFoundError(f"CSV not found: {FACTOR_FILE}")
 
     factors = {}
-    with FACTOR_FILE.open("r", newline="", encoding="utf-8-sig") as file:
-        reader = csv.DictReader(file)
-        if not reader.fieldnames:
-            raise ValueError(f"Emission factor CSV is empty: {FACTOR_FILE}")
 
-        for raw_row in reader:
-            row = {
-                str(key or "").strip().lower(): str(value or "").strip()
-                for key, value in raw_row.items()
-            }
+    with open(FACTOR_FILE, "r", encoding="utf-8-sig") as file:
+        content = file.read()
 
-            # Current schema uses `activity`; older files may also contain a
-            # leading `category` column. Prefer the specific activity value.
-            activity = (row.get("activity") or row.get("category") or "").strip().lower()
-            factor_text = (row.get("emission_factor") or row.get("factor") or "").strip()
+    first_line = next(
+        (line for line in content.splitlines() if line.strip()), ""
+    )
 
-            # Ignore blank rows and repeated header rows accidentally pasted
-            # into the CSV body (e.g. activity,emission_factor,...).
-            if activity in {"", "activity", "category"}:
-                continue
-            if factor_text.lower() in {"", "emission_factor", "factor"}:
-                continue
+    # Automatically detect comma-separated or tab-separated CSV files.
+    delimiter = (
+        "\t" if first_line.count("\t") > first_line.count(",")
+        else ","
+    )
 
-            try:
-                factor = float(factor_text)
-            except ValueError:
-                # Ignore malformed rows rather than breaking the whole app.
-                continue
+    reader = csv.DictReader(content.splitlines(), delimiter=delimiter)
 
-            unit = row.get("unit", "").strip()
-            source = row.get("source", "Not specified").strip() or "Not specified"
-            year = row.get("reference_year", row.get("year", "")).strip() or "Not specified"
-            gas_basis = row.get("gas_basis", "CO2e").strip() or "CO2e"
+    if not reader.fieldnames:
+        raise ValueError("Emission factor CSV has no header.")
 
-            factors[activity] = {
-                "factor": factor,
-                "unit": unit,
-                "source": source,
-                "year": year,
-                "gas_basis": gas_basis,
-            }
+    for raw_row in reader:
+        row = {
+            str(k or "").strip().lower():
+            str(v or "").strip()
+            for k, v in raw_row.items()
+        }
+
+        activity = (
+            row.get("activity") or row.get("category") or ""
+        ).strip().lower()
+
+        value = row.get("emission_factor", "").strip()
+
+        # Ignore duplicate headers and empty factors.
+        if activity in ("", "activity", "category"):
+            continue
+
+        if not value or value.lower() == "emission_factor":
+            continue
+
+        try:
+            factor = float(value)
+        except ValueError:
+            continue
+
+        factors[activity] = {
+            "factor": factor,
+            "unit": row.get("unit", ""),
+            "source": row.get("source", "Not specified"),
+            "year": row.get("reference_year", "Not specified"),
+            "gas_basis": row.get("gas_basis", "CO2e") or "CO2e"
+        }
 
     if not factors:
         raise ValueError(
-            "No usable emission factors were loaded. Check the CSV header and rows: "
-            f"{FACTOR_FILE}"
+            f"No emission factors loaded. Detected delimiter: {repr(delimiter)}"
         )
+
     return factors
 
 
 def calculate_emissions(activity, quantity):
-    activity_key = str(activity).strip().lower()
-    try:
-        quantity_value = float(quantity)
-    except (TypeError, ValueError):
-        raise ValueError("Quantity must be a valid number.")
+    activity = str(activity).strip().lower()
+    quantity = float(quantity)
 
-    if quantity_value <= 0:
+    if quantity <= 0:
         raise ValueError("Quantity must be greater than zero.")
 
     factors = load_emission_factors()
-    if activity_key not in factors:
+
+    if activity not in factors:
         return {
             "status": "missing_factor",
-            "message": f"No verified emission factor available for {activity_key}.",
-            "available_activities": sorted(factors.keys()),
+            "message": f"No verified emission factor available for {activity}.",
+            "available_activities": sorted(factors.keys())
         }
 
-    data = factors[activity_key]
-    emissions = quantity_value * data["factor"]
+    data = factors[activity]
+
     return {
-        "activity": activity_key,
-        "quantity": quantity_value,
+        "activity": activity,
+        "quantity": quantity,
         "unit": data["unit"],
         "emission_factor": data["factor"],
-        "estimated_emissions": round(emissions, 4),
-        "emission_unit": f"kg {data['gas_basis']}",
+        "estimated_emissions": round(
+            quantity * data["factor"], 4
+        ),
+        "emission_unit": f'kg {data["gas_basis"]}',
         "source": data["source"],
-        "reference_year": data["year"],
+        "reference_year": data["year"]
     }
