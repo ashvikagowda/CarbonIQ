@@ -418,6 +418,97 @@ html, body,
 .stApp a, .stApp a * {
     color: #356B45 !important;
 }
+/* ===== CARBONIQ: FORCE READABLE LIGHT UI ===== */
+
+:root, body {
+    color-scheme: light !important;
+}
+
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: #F7F7F0 !important;
+    color: #294435 !important;
+}
+
+/* Dropdown background and selected text */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background: #FFFEFA !important;
+    border: 1px solid #D9E2D5 !important;
+    color: #294435 !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] * {
+    color: #294435 !important;
+    -webkit-text-fill-color: #294435 !important;
+}
+
+/* Dropdown options */
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[role="listbox"] {
+    background: #FFFEFA !important;
+}
+
+[role="option"],
+[role="option"] * {
+    color: #294435 !important;
+    background: #FFFEFA !important;
+}
+
+/* Number input */
+[data-testid="stNumberInput"] [data-baseweb="input"],
+[data-testid="stNumberInput"] input {
+    background: #FFFEFA !important;
+    color: #294435 !important;
+    -webkit-text-fill-color: #294435 !important;
+    border-color: #D9E2D5 !important;
+}
+
+/* Plus and minus controls */
+[data-testid="stNumberInput"] button {
+    background: #E8EFE4 !important;
+    color: #315C40 !important;
+}
+
+/* Success and information notifications */
+[data-testid="stAlert"] {
+    background: #E8F1E5 !important;
+    border: 1px solid #C9DCC5 !important;
+    color: #294435 !important;
+}
+
+[data-testid="stAlert"] * {
+    color: #294435 !important;
+}
+
+/* All widget labels */
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] *,
+label,
+label * {
+    color: #294435 !important;
+}
+
+/* Sidebar navigation */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
+    color: #294435 !important;
+}
+
+/* Main action buttons: white text on dark green */
+.stButton > button {
+    background: #456F50 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+.stButton > button:hover {
+    background: #31583D !important;
+    color: #FFFFFF !important;
+}
 
 </style>
 """, unsafe_allow_html=True)
