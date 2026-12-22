@@ -253,6 +253,172 @@ h1, h2, h3 {
     font-family: 'Playfair Display', serif;
 }
 
+
+
+/* ==================================================
+   CARBONIQ GLOBAL TEXT CONTRAST FIX
+   Light sage/ivory surfaces + dark readable text
+   ================================================== */
+:root {
+    color-scheme: light !important;
+    --text-color: #294435 !important;
+    --primary-color: #456F50 !important;
+    --background-color: #F7F7F0 !important;
+    --secondary-background-color: #EAEFE4 !important;
+}
+
+html, body,
+[data-testid="stAppViewContainer"],
+[data-testid="stHeader"],
+[data-testid="stMain"],
+.stApp,
+.stAppViewContainer {
+    background-color: #F7F7F0 !important;
+    color: #294435 !important;
+}
+
+/* Make ordinary content readable regardless of Streamlit theme */
+.stApp,
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp li,
+.stApp small,
+.stApp strong,
+.stApp em,
+.stApp blockquote,
+.stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stMarkdownContainer"] *,
+.stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stCaptionContainer"] *,
+.stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stWidgetLabel"] *,
+.stApp [data-testid="stMarkdown"] {
+    color: #294435 !important;
+}
+
+/* Headings */
+.stApp h1, .stApp h2, .stApp h3,
+.stApp h4, .stApp h5, .stApp h6 {
+    color: #294A35 !important;
+}
+
+/* Sidebar: pale sage background, dark green text */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div,
+[data-testid="stSidebarContent"] {
+    background-color: #EAEFE4 !important;
+    color: #294435 !important;
+}
+[data-testid="stSidebar"] *,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] small,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] * {
+    color: #294435 !important;
+}
+
+/* Sidebar navigation radio items */
+[data-testid="stSidebar"] [role="radiogroup"] label,
+[data-testid="stSidebar"] [role="radiogroup"] label * {
+    color: #294435 !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background-color: #DCE8D9 !important;
+}
+
+/* Inputs and dropdowns */
+.stApp input,
+.stApp textarea,
+.stApp select,
+.stApp [data-baseweb="select"] *,
+.stApp [data-baseweb="input"] *,
+.stApp [data-baseweb="textarea"] *,
+.stApp [data-testid="stNumberInput"] *,
+.stApp [data-testid="stTextInput"] *,
+.stApp [data-testid="stSelectbox"] *,
+.stApp [data-testid="stMultiSelect"] * {
+    color: #294435 !important;
+    -webkit-text-fill-color: #294435 !important;
+}
+.stApp input::placeholder,
+.stApp textarea::placeholder {
+    color: #788879 !important;
+    -webkit-text-fill-color: #788879 !important;
+    opacity: 1 !important;
+}
+
+/* Dropdown menus / popovers */
+[data-baseweb="popover"],
+[data-baseweb="popover"] *,
+[data-baseweb="menu"],
+[data-baseweb="menu"] *,
+[role="listbox"],
+[role="listbox"] *,
+[role="option"] {
+    background-color: #FFFEFA !important;
+    color: #294435 !important;
+}
+
+/* Tabs */
+.stApp [data-testid="stTabs"] button,
+.stApp [data-testid="stTabs"] button *,
+.stApp [role="tab"],
+.stApp [role="tab"] * {
+    color: #456F50 !important;
+}
+.stApp [aria-selected="true"][role="tab"] {
+    background-color: #E4EBDD !important;
+    color: #294435 !important;
+}
+
+/* Metrics and data tables */
+[data-testid="stMetric"],
+[data-testid="stMetric"] *,
+[data-testid="stDataFrame"],
+[data-testid="stDataFrame"] *,
+[data-testid="stTable"],
+[data-testid="stTable"] * {
+    color: #294435 !important;
+}
+[data-testid="stMetric"] {
+    background-color: #FFFEFA !important;
+}
+
+/* Expanders, alerts, uploader and status messages */
+[data-testid="stExpander"],
+[data-testid="stExpander"] *,
+[data-testid="stAlert"],
+[data-testid="stAlert"] *,
+[data-testid="stFileUploader"],
+[data-testid="stFileUploader"] *,
+[data-testid="stStatusWidget"],
+[data-testid="stStatusWidget"] * {
+    color: #294435 !important;
+}
+
+/* Buttons intentionally retain white text on forest-green fill */
+.stApp .stButton > button,
+.stApp .stButton > button *,
+.stApp button[kind="primary"],
+.stApp button[kind="primary"] * {
+    background-color: #456F50 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: #456F50 !important;
+}
+.stApp .stButton > button:hover,
+.stApp button[kind="primary"]:hover {
+    background-color: #31583D !important;
+    border-color: #31583D !important;
+}
+
+/* Links */
+.stApp a, .stApp a * {
+    color: #356B45 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
