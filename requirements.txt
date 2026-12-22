@@ -1,6 +1,7 @@
 streamlit
 pandas
-numpy<2
+numpy>=2.0,<3
+pyarrow>=20
 scikit-learn
 ultralytics
 Pillow
