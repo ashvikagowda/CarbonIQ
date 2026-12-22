@@ -404,6 +404,142 @@ body [role="option"][aria-selected="true"] {
     background: var(--cq-sage) !important;
 }
 .stApp a, .stApp a * { color: #356B45 !important; }
+
+/* =====================================================
+   LIGHT THEME SAFETY OVERRIDES
+   Keep text dark only on light surfaces throughout Streamlit.
+   ===================================================== */
+html, body, .stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
+[data-testid="stHeader"],
+[data-testid="stBottom"],
+[data-testid="stToolbar"] {
+    background-color: #F7F7F0 !important;
+    color: #294435 !important;
+    color-scheme: light !important;
+}
+
+/* Streamlit containers and secondary surfaces */
+.stApp [data-testid="stVerticalBlockBorderWrapper"],
+.stApp [data-testid="stHorizontalBlock"],
+.stApp [data-testid="stForm"],
+.stApp [data-testid="stExpander"],
+.stApp [data-testid="stPopover"],
+.stApp [data-testid="stDialog"],
+.stApp [data-testid="stAlert"],
+.stApp [data-testid="stNotification"],
+.stApp [data-testid="stStatusWidget"],
+.stApp [data-testid="stCode"],
+.stApp [data-testid="stJson"],
+.stApp [data-testid="stDataFrame"],
+.stApp [data-testid="stTable"],
+.stApp [data-testid="stFileUploader"],
+.stApp [data-testid="stCameraInput"] {
+    background-color: #FFFEFA !important;
+    color: #294435 !important;
+    border-color: #D9E2D5 !important;
+}
+
+/* Text inside all light surfaces */
+.stApp [data-testid="stVerticalBlockBorderWrapper"] *,
+.stApp [data-testid="stForm"] *,
+.stApp [data-testid="stExpander"] *,
+.stApp [data-testid="stPopover"] *,
+.stApp [data-testid="stDialog"] *,
+.stApp [data-testid="stAlert"] *,
+.stApp [data-testid="stNotification"] *,
+.stApp [data-testid="stStatusWidget"] *,
+.stApp [data-testid="stCode"] *,
+.stApp [data-testid="stJson"] *,
+.stApp [data-testid="stFileUploader"] *,
+.stApp [data-testid="stCameraInput"] * {
+    color: #294435 !important;
+    -webkit-text-fill-color: #294435 !important;
+}
+
+/* Code, JSON and preformatted output */
+.stApp pre,
+.stApp code,
+.stApp [data-testid="stCodeBlock"],
+.stApp [data-testid="stCodeBlock"] pre,
+.stApp [data-testid="stJson"] pre {
+    background: #F1F4EC !important;
+    background-color: #F1F4EC !important;
+    color: #294435 !important;
+    -webkit-text-fill-color: #294435 !important;
+    border: 1px solid #D9E2D5 !important;
+}
+
+/* Dataframes and tables */
+.stApp [data-testid="stDataFrame"] *,
+.stApp [data-testid="stTable"] *,
+.stApp table,
+.stApp th,
+.stApp td {
+    color: #294435 !important;
+    background-color: #FFFEFA !important;
+    border-color: #D9E2D5 !important;
+}
+
+/* Radio, checkbox, slider and other form controls */
+.stApp [data-testid="stRadio"] *,
+.stApp [data-testid="stCheckbox"] *,
+.stApp [data-testid="stSlider"] *,
+.stApp [data-testid="stMultiSelect"] *,
+.stApp [data-testid="stDateInput"] *,
+.stApp [data-testid="stTimeInput"] * {
+    color: #294435 !important;
+    -webkit-text-fill-color: #294435 !important;
+}
+.stApp input,
+.stApp textarea,
+.stApp [role="combobox"],
+.stApp [role="listbox"],
+.stApp [role="option"] {
+    background-color: #FFFEFA !important;
+    color: #294435 !important;
+    -webkit-text-fill-color: #294435 !important;
+    color-scheme: light !important;
+}
+
+/* File uploader dropzone and helper text */
+.stApp [data-testid="stFileUploaderDropzone"] {
+    background: #F1F4EC !important;
+    border: 1px dashed #AFC4AE !important;
+}
+.stApp [data-testid="stFileUploaderDropzone"] *,
+.stApp [data-testid="stFileUploader"] small {
+    color: #294435 !important;
+    -webkit-text-fill-color: #294435 !important;
+}
+
+/* Status messages: light backgrounds with readable dark text */
+.stApp [data-testid="stAlert"],
+.stApp [data-testid="stNotification"],
+.stApp [data-testid="stStatusWidget"] {
+    background: #EAF1E6 !important;
+    color: #294435 !important;
+}
+.stApp [data-testid="stAlert"] p,
+.stApp [data-testid="stNotification"] p {
+    color: #294435 !important;
+}
+
+/* Keep the only white-on-dark text on the green action buttons. */
+.stApp .stButton > button,
+.stApp button[kind="primary"] {
+    background: #456F50 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+.stApp .stButton > button *,
+.stApp button[kind="primary"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
