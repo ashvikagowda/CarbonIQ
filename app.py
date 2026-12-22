@@ -540,6 +540,53 @@ html, body, .stApp,
     -webkit-text-fill-color: #FFFFFF !important;
 }
 
+
+/* Readable status messages: never pair dark text with dark fills. */
+.stApp [data-testid="stAlert"],
+.stApp [data-testid="stAlert"] > div,
+.stApp [data-testid="stAlert"] [role="alert"],
+.stApp [data-testid="stNotification"],
+.stApp [data-testid="stNotification"] > div {
+    background: #EAF3E7 !important;
+    background-color: #EAF3E7 !important;
+    color: #203B2B !important;
+    border: 1px solid #C7DCC4 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+.stApp [data-testid="stAlert"] *,
+.stApp [data-testid="stNotification"] *,
+.stApp [role="alert"] * {
+    color: #203B2B !important;
+    -webkit-text-fill-color: #203B2B !important;
+    opacity: 1 !important;
+}
+.stApp [data-testid="stAlert"] svg,
+.stApp [data-testid="stNotification"] svg {
+    color: #356B45 !important;
+    fill: #356B45 !important;
+}
+
+/* Keep result tables compact and readable. */
+.stApp [data-testid="stTable"] {
+    background: #FFFEFA !important;
+    border: 1px solid #D9E2D5 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+.stApp [data-testid="stTable"] table,
+.stApp [data-testid="stTable"] th,
+.stApp [data-testid="stTable"] td {
+    background: #FFFEFA !important;
+    color: #294435 !important;
+    -webkit-text-fill-color: #294435 !important;
+    border-color: #E2E8DE !important;
+}
+.stApp [data-testid="stTable"] th {
+    background: #EAF0E6 !important;
+    font-weight: 700 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -797,9 +844,8 @@ elif page == "Waste Intelligence":
                         f"{len(detections)} object(s) detected."
                     )
 
-                    st.dataframe(
-                        pd.DataFrame(detections),
-                        use_container_width=True
+                    st.table(
+                        pd.DataFrame(detections)
                     )
 
                 else:
