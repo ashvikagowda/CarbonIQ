@@ -322,8 +322,29 @@ elif page == "Carbon Calculator":
             value=100.0,
             step=1.0
         )
+# TEMPORARY CSV DIAGNOSTICS
+import csv
+from pathlib import Path
 
+p = Path(__file__).resolve().parent / "database/emission_factors/emission_factors.csv"
+
+st.write("CSV EXISTS:", p.exists())
+
+raw = p.read_text(encoding="utf-8-sig")
+lines = raw.splitlines()
+
+st.write("FILE SIZE:", len(raw))
+st.write("FIRST LINE:", repr(lines[0] if lines else ""))
+
+for delimiter in [",", "\t", ";"]:
+    reader = csv.DictReader(lines, delimiter=delimiter)
+    st.write(
+        "DELIMITER:", repr(delimiter),
+        "COLUMNS:", reader.fieldnames,
+        "FIRST DATA ROW:", next(reader, None)
+    )
         if st.button("Calculate my footprint 🌱", use_container_width=True):
+            
             result = calculate_emissions(activity, quantity)
 
             if result.get("status") == "missing_factor":
