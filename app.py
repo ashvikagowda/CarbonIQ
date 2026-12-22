@@ -29,6 +29,17 @@ st.markdown("""
     font-family: 'DM Sans', sans-serif;
 }
 
+
+
+from src.carbon_engine import carbon_calculator as cc
+
+import importlib
+importlib.reload(cc)
+
+st.write("CSV PATH:", str(cc.FACTOR_FILE))
+st.write("CSV EXISTS:", cc.FACTOR_FILE.exists())
+st.write("LOADED ACTIVITIES:", sorted(cc.load_emission_factors().keys()))
+
 [data-testid="stSidebar"] {
     background: #EAEFE4;
     border-right: 1px solid #DDE5D8;
