@@ -688,7 +688,7 @@ elif page == "Energy Optimisation":
     </div>
     """, unsafe_allow_html=True)
 
-    script = ROOT / "src" / "optimisation" / "energy_optimizer.py"
+    script = ROOT / "energy_optimizer.py"
 
     if st.button(
         "Generate 30-day forecast ⚡",
@@ -714,12 +714,14 @@ elif page == "Energy Optimisation":
                     )
 
                 if result.returncode != 0:
-
-                    st.error(result.stderr[-3000:])
-
+                    details = (result.stderr or result.stdout or "No diagnostic output returned.")
+                    st.error("Energy optimisation failed. Details:")
+                    st.code(details[-5000:])
                 else:
-
                     st.success("Energy analysis completed!")
+                    if result.stdout.strip():
+                        with st.expander("Forecast execution details"):
+                            st.code(result.stdout[-5000:])
 
             except Exception as error:
                 st.error(f"Forecast failed: {error}")
