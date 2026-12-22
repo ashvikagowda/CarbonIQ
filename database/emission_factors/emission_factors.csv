@@ -1,9 +1,9 @@
-category,activity,unit,emission_factor,source,reference_year,gas_basis
-energy,electricity,kWh,0.710,CEA CO2 Baseline Database FY 2024-25,2024-25,CO2
-transport,petrol_car,km,,Pending verification,Pending verification,CO2e
-transport,diesel_car,km,0.160,"India GHG Program (2015) - Diesel Sedan below 2000cc, including 8% uplift",2015,CO2
-food,rice,kg,,Pending verification,Pending verification,CO2e
-food,vegetables,kg,,Pending verification,Pending verification,CO2e
-waste,plastic,kg,,Pending verification,Pending verification,CO2e
-waste,paper,kg,,Pending verification,Pending verification,CO2e
-waste,organic,kg,,Pending verification,Pending verification,CO2e
+activity	emission_factor	unit	source	reference_year	gas_basis
+electricity	0.710	kWh	CEA CO2 Baseline Database FY 2024-25	2024-25	CO2
+petrol_car	0.161	km	WRI 2015 India Specific Road Transport Emission Factors - Sedan below 2000 cc, with 8% uplift	2015	CO2
+diesel_car	0.160	km	WRI 2015 India Specific Road Transport Emission Factors - Sedan below 2000 cc, with 8% uplift	2015	CO2
+rice	4.45	kg	Poore and Nemecek (2018), global average via Our World in Data	2010	CO2e
+vegetables	0.53	kg	Other vegetables, Poore and Nemecek (2018), global average via Our World in Data	2010	CO2e
+plastic		kg	No factor selected: treatment method required		CO2e
+paper		kg	No factor selected: treatment method required		CO2e
+organic		kg	No factor selected: treatment method required		CO2e
