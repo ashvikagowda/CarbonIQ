@@ -5,9 +5,9 @@ import warnings
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
-REPORTS.mkdir(exist_ok=True)
+REPORTS.mkdir(parents=True, exist_ok=True)
 
 DAYS_TO_FORECAST = 30
 EMISSION_FACTOR = 0.71  # kg CO2e per kWh
@@ -140,7 +140,7 @@ def forecast_energy(history, horizon):
             n_estimators=160,
             min_samples_leaf=2,
             random_state=42,
-            n_jobs=-1
+            n_jobs=1
         )
         model.fit(X, y)
         model_name = "RandomForestRegressor"
